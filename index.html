@@ -1,0 +1,2948 @@
+<?php
+session_start();
+?>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aasha Ayurveda</title>
+
+    <script src="https://cdn.tailwindcss.com" defer></script>
+
+    <!-- Google Fonts - Barlow Semi Condensed -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+  rel="preload"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600;700&display=swap"
+  as="style"
+  onload="this.onload=null;this.rel='stylesheet'"
+/>
+<noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@300;400;500;600;700&display=swap">
+</noscript>
+
+
+    <style>
+      body {
+        font-family: "Barlow Semi Condensed", sans-serif;
+      }
+
+      /* Custom CSS for animations and effects */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      @keyframes rotate {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .circle-svg {
+        animation: rotate 20s linear infinite;
+        transform-origin: center;
+      }
+
+      /* Pause animation on hover */
+      .news-channels-slider:hover .animate-marquee {
+        animation-play-state: paused;
+      }
+
+      /* Hide scrollbar for testimonial slider */
+      .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+      }
+
+      /* Active dot styling */
+      .slider-dot.active {
+        width: 28px;
+        border-radius: 6px;
+        background-color: #1b202180;
+      }
+
+      /*------- scroll ------ */
+
+      @keyframes scrollLeft {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .slider-track {
+        animation: scrollLeft 25s linear infinite;
+      }
+
+      .slider-wrapper:hover .slider-track {
+        animation-play-state: paused;
+      }
+
+      /* @keyframes scaleBox {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scaleY(0.95) scaleX(0.95);
+          opacity: 0.2;
+        }
+        50% {
+          transform: translate(-50%, -50%) scaleX(1.08) scaleY(1.2);
+          opacity: 0.7;
+        }
+      } */
+
+      /* Figma Smart Animate Style */
+      /* @keyframes figmaSmartAnimate {
+        0% {
+          transform: translate(-50%, -50%) scale(0.9);
+          opacity: 0.1;
+        }
+        15% {
+          transform: translate(-50%, -50%) scale(1.05);
+          opacity: 0.4;
+        }
+        30% {
+          transform: translate(-50%, -50%) scale(0.98);
+          opacity: 0.6;
+        }
+        45% {
+          transform: translate(-50%, -50%) scale(1.03);
+          opacity: 0.8;
+        }
+        60% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 0.9;
+        }
+        75% {
+          transform: translate(-50%, -50%) scale(1.01);
+          opacity: 0.95;
+        }
+        90% {
+          transform: translate(-50%, -50%) scale(0.99);
+          opacity: 0.97;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1);
+          opacity: 1;
+        }
+      } */
+
+      /* Smoother version with linear timing */
+      /* @keyframes figmaSmartSmooth {
+        0% {
+          transform: translate(-50%, -50%) scale(0.95);
+          opacity: 0.3;
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1.1);
+          opacity: 0.7;
+        }
+      } */
+
+      /* Continuous pulse version */
+      @keyframes figmaContinuousPulse {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(0.95);
+          opacity: 0.2;
+        }
+        50% {
+          transform: translate(-50%, -50%) scaleX(1.07) scaleY(1.25);
+          opacity: 0.8;
+        }
+      }
+
+      @keyframes whatsappContinuousPulse {
+        0%,
+        30% {
+          /* Animation plays for first 40% */
+          transform: translate(-50%, -50%) scale(0.95);
+        }
+        40%,
+        60% {
+          /* Peak at 50% */
+          transform: translate(-50%, -50%) scale(2);
+        }
+        70%,
+        100% {
+          /* Pause/rest for remaining 40% */
+          transform: translate(-50%, -50%) scale(0.95);
+        }
+      }
+
+      /* Words continous running  */
+
+      /* Continuous seamless animation - never breaks */
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .barlow {
+        font-family: "Barlow", sans-serif;
+      }
+      .barlow-condensed {
+        font-family: "Barlow Semi Condensed", sans-serif;
+      }
+
+      .text-shadow {
+        text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.25);
+      }
+
+      /* modal styling */
+
+      .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #1b2021bf;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s ease, visibility 0.3s ease;
+      }
+      @media (max-width: 768px) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+      .modal-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .modal-content {
+        transform: translateY(-20px);
+        transition: transform 0.3s ease;
+        margin: 1rem;
+      }
+
+      .modal-overlay.active .modal-content {
+        transform: translateY(0);
+      }
+    </style>
+  </head>
+
+  <body class="text-gray-800">
+    <!-- NAVBAR -->
+    <header class="w-full bg-white sticky top-0 z-50">
+      <div class="max-w-[90%] mx-auto">
+        <div class="flex items-center justify-between h-16 lg:h-20">
+          <!-- Logo -->
+          <div class="flex items-center">
+            <img 
+              src="./assets/logo.svg"
+              alt="Aasha Ayurveda Logo"
+              class="h-10 md:h-12 object-contain"
+            />
+          </div>
+
+          <!-- Call Button -->
+          <a
+            href="tel:+919811773770"
+            class="relative barlow flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-5 md:px-16 py-[0.6rem] lg:py-4 rounded-full text-sm md:text-base lg:text-xl"
+          >
+            <div
+              style="
+                animation: figmaContinuousPulse 2000ms linear infinite;
+                animation-delay: 1ms;
+              "
+              class="absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+            ></div>
+            <!-- Phone Icon -->
+            <img loading="lazy"
+              src="./assets/phoneicon.svg"
+              alt=""
+              srcset=""
+              class="w-4 h-4 md:w-5 md:h-5"
+            />
+
+            <span>+91 9811773770</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section
+      class="relative w-full min-h-[600px] md:min-h-[500px] flex overflow-hidden border"
+    >
+   <img
+        src="./assets/header.webp"
+        alt="Happy Family"
+        class="hidden md:flex absolute inset-0 w-full h-full object-cover object-[90%_0%] md:object-[100%_20%] bg-no-repeat"
+      />
+      <img
+        src="./assets/headermobile.webp"
+        alt="Happy Family"
+        class="md:hidden absolute inset-0 w-full h-full object-cover object-[90%_0%] md:object-[100%_20%] bg-no-repeat"
+      />
+
+
+      <div class="max-w-[90%] mx-auto flex mt-4 md:mt-16 w-full h-full z-10">
+        <div class="text-white">
+          <h1
+            class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold leading-tight"
+          >
+            100% Natural Pregnancy.
+          </h1>
+
+          <p class="mt-1 md:mt-4 text-lg lg:text-3xl font-medium">
+            Super Specialized Fertility Clinic in India.
+          </p>
+
+          <p class="mt-1 md:mt-4 text-lg lg:text-3xl font-medium">
+            Safe & Natural.
+          </p>
+
+          <!-- <a
+            href="#contact"
+            class="inline-block relative mt-8 bg-[#EE1258] text-xl hover:bg-[#C3124A] transition px-8 py-3 rounded-full font-semibold text-white"
+          >
+            <div
+              class="absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10 animate-[scaleBox_2s_infinite]"
+            ></div>
+            <div
+              style="animation: scaleBox 3s infinite"
+              class="absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+            ></div>
+            Talk to a Fertility Expert
+          </a> -->
+
+          <a
+            href="#appointmentForm"
+            class="relative w-fit mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+          >
+            <div
+              style="
+                animation: figmaContinuousPulse 2000ms linear infinite;
+                animation-delay: 1ms;
+              "
+              class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+            ></div>
+
+            Talk to a Fertility Expert
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Experience Badge -->
+      <div
+        class="absolute left-1/2 top-1/2 -translate-y-[60%] -translate-x-1/2 hidden md:flex justify-center"
+      >
+        <div
+          class="relative w-[230px] h-[230px] rounded-full flex items-center justify-center"
+        >
+          <span class="text-7xl font-semibold text-gray-900">15+</span>
+
+          <!-- Circular Text -->
+          <svg
+            class="circle-svg absolute w-full h-full top-0 left-0"
+            viewBox="0 0 200 200"
+          >
+            <defs>
+              <path
+                id="circle-path"
+                d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0"
+              />
+            </defs>
+            <text
+              class="circle-text"
+              fill="#000000"
+              font-size="17"
+              font-weight="400"
+              font-family="Barlow Semi Condensed"
+              letter-spacing="1"
+            >
+              <textPath href="#circle-path" startOffset="0%">
+                • YEARS OF EXPERIENCE • SPECIALIZED FERTILITY CLINIC
+              </textPath>
+            </text>
+          </svg>
+        </div>
+      </div>
+      <!-- </div> -->
+      <!-- </div> -->
+
+      <!-- Bottom Glass Strip -->
+      <div
+        class="absolute bottom-[5%] left-1/2 -translate-x-1/2 w-[80%] lg:w-[35%]"
+      >
+        <div
+          class="backdrop-blur-[24px] bg-[#ffffff65] md:bg-[#ffffff40] bg-[#ffffff25] border border-white/30 rounded-2xl md:rounded-full px-6 py-4 text-center shadow-lg"
+        >
+          <!-- Circular -->
+          <div class="flex md:hidden justify-center">
+            <div
+              class="relative w-[100px] h-[100px] rounded-full flex items-center justify-center"
+            >
+              <span class="text-3xl font-bold text-gray-900">15+</span>
+
+              <!-- Circular Text -->
+              <svg
+                class="circle-svg absolute w-full h-full top-0 left-0"
+                viewBox="0 0 200 200"
+              >
+                <defs>
+                  <path
+                    id="circle-path"
+                    d="M 100, 100 m -70, 0 a 70,70 0 1,1 140,0 a 70,70 0 1,1 -140,0"
+                  />
+                </defs>
+                <text
+                  class="circle-text"
+                  fill="#000000"
+                  font-size="17"
+                  font-weight="600"
+                  font-family="Barlow Semi Condensed"
+                  letter-spacing="1"
+                >
+                  <textPath href="#circle-path" startOffset="0%">
+                    • YEARS OF EXPERIENCE • SPECIALIZED FERTILITY CLINIC
+                  </textPath>
+                </text>
+              </svg>
+            </div>
+          </div>
+
+          <p
+            class="text-xl sm:text-4xl lg:text-[40px] font-bold"
+            style="line-height: 145%"
+          >
+            <span class="text-[#438c1d]">आयुर्वेद है तो</span>
+            <span class="text-[#EE1258]"> संभव है</span>
+          </p>
+
+          <p class="barlow mt-1 text-xs sm:text-lg text-[#1B2021] text-shadow">
+            Delhi | Lucknow | Mumbai | Pune | Hyderabad
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews & Media Section -->
+    <section class="barlow relative overflow-hidden bg-white">
+      <div class="relative z-10">
+        <div class="flex flex-col lg:flex-row">
+          <!-- Google Reviews Section -->
+          <div class="w-full lg:w-1/3 border-r-[4px] border-[#1B202130]">
+            <div class="bg-white p-3 md:p-6 transition-shadow duration-300">
+              <div
+                class="flex items-center justify-center sm:items-start gap-4"
+              >
+                <div class="flex-shrink-0">
+                  <img loading="lazy"
+                    src="./assets/google.svg"
+                    alt="Google"
+                    class="h-12 h-12 lg:w-16 lg:h-16 object-contain drop-shadow-md"
+                  />
+                </div>
+                <div>
+                  <div
+                    class="flex-1 flex items-center gap-2 lg:gap-3 text-center sm:text-left"
+                  >
+                    <div
+                      class="text-[14px] sm:text-2xl text-gray-900 leading-none text-bottom"
+                    >
+                      4.9
+                    </div>
+                    <div
+                      class="flex justify-center sm:justify-start gap-1 lg:gap-3 text-3xl"
+                    >
+                      <img loading="lazy"
+                        src="./assets/star.svg"
+                        alt=""
+                        class="h-[20px] lg:h-[32px]"
+                      />
+                      <img loading="lazy"
+                        src="./assets/star.svg"
+                        alt=""
+                        class="h-[20px] lg:h-[32px]"
+                      /><img loading="lazy"
+                        src="./assets/star.svg"
+                        alt=""
+                        class="h-[20px] lg:h-[32px]"
+                      /><img loading="lazy"
+                        src="./assets/star.svg"
+                        alt=""
+                        class="h-[20px] lg:h-[32px]"
+                      /><img loading="lazy"
+                        src="./assets/star.svg"
+                        alt=""
+                        class="h-[20px] lg:h-[32px]"
+                      />
+                    </div>
+                  </div>
+                  <a
+                    href="https://share.google/yJCMTIHSQlAVS6Pci"
+                    target="_blank"
+                    class="inline-flex items-center gap-2 text-blue-600 hover:text-[#0B5ADC] text-[14px] lg:text-2xl transition-all duration-300 group mt-[0.3rem]"
+                  >
+                    <span class="underline">1,199+ Google Reviews</span>
+                    <img loading="lazy"
+                      src="./assets/arrow.svg"
+                      class="h-[15px] w-[15px] lg:h-[23px] lg:w-[23px]"
+                      alt=""
+                    />
+                    <!-- <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="25"
+                      height="25"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      class="group-hover:translate-x-1 transition-transform duration-300"
+                    >
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg> -->
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- News Channels Slider -->
+          <div class="w-full lg:w-2/3 relative">
+            <!-- Left inner shadow overlay -->
+            <div
+              class="hidden lg:flex absolute left-0 top-0 bottom-0 w-4 md:w-6 bg-gradient-to-r from-black/10 via-black/5 to-transparent z-10 pointer-events-none"
+            ></div>
+
+            <div class="relative overflow-hidden pb-4 md:py-4">
+              <div
+                class="flex animate-marquee gap-2 md:gap-4 will-change-transform"
+                style="animation: marquee 30s linear infinite"
+              >
+                <!-- News Channel Logos - Original Set -->
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/punjab-kesari-icon.svg"
+                      alt="Punjab kesari"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/dainik-bhaskar-icon.svg"
+                      alt="Dainik Bhaskar"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/amar-ujala-icon.svg"
+                      alt="Amar Ujala"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/dainik-jagran-icon.svg"
+                      alt="Dainik Jagran"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+
+                <!-- Duplicate Set for Seamless Loop -->
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/navbharat-times-icon.svg"
+                      alt="Navbharat Times"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/ani-news-icon.svg"
+                      alt="Ani News"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/bharat-varsh-icon.svg"
+                      alt="Bharat Varsh"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+                <div class="flex-shrink-0 w-16 md:w-36">
+                  <div
+                    class="bg-white p-2 md:p-5 rounded-md md:rounded-xl shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-12 md:h-24 flex items-center justify-center"
+                  >
+                    <img loading="lazy"
+                      src="./assets/news18-india-icon.svg"
+                      alt="News18 India"
+                      class="max-h-8 md:max-h-20 w-auto object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section
+      class="py-6 md:py-8 relative barlow"
+      style="background-color: #fff5f5e4"
+    >
+      <div class="mx-auto">
+        <img loading="lazy"
+          src="./assets/trusted.webp"
+          alt="Video Thumbnail"
+          class="absolute inset-0 w-full h-full object-cover -z-10"
+        />
+        <!-- Section Header -->
+        <div
+          class="w-[90%] m-auto flex flex-col lg:flex-row lg:items-center justify-between md:gap-6 mb-4 md:mb-[24px] lg:mb-[18px]"
+        >
+          <div class="lg:w-[60%]">
+            <h2
+              class="barlow-condensed text-2xl sm:text-3xl md:text-[40px] lg:text-[50px] lg:leading-[3.5rem] font-semibold text-gray-900"
+            >
+              Trusted by 40,000+ Couples Across India
+            </h2>
+          </div>
+          <div class="flex justify-end lg:w-1/3 text-right">
+            <p
+              class="w-[70%] lg:w-auto text-[#1B202160] text-sm md:text-lg lg:text-2xl leading-relaxed max-w-xl lg:ml-auto"
+            >
+              Positive experiences shared by patients based on their individual
+              journeys.
+            </p>
+          </div>
+        </div>
+
+        <!-- Video Testimonials Slider -->
+        <div class="relative overflow-hidden">
+          <div
+            class="relative left-[5%] flex gap-4 md:gap-6 overflow-x-auto pb-6 snap-x snap-mandatory scroll-smooth scrollbar-hide"
+            id="testimonialsSlider"
+          >
+              
+            <!-- Testimonial Card 1 -->
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Sunita
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">Unknown fertility</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-1.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'JifeI-Vm43k')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Testimonial Card 2 -->
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Rinku
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">Tubal blockage care</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-2.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'dp-nRHIQsAE')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Testimonial Card 3 -->
+            
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Ravi & Pratima
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">Low amh</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-3.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'q6tERkTQsDo')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Testimonial Card 4 -->
+            
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Nibha
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">Tubal blockage care</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-4.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'z1cgMN7KLA4')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Testimonial Card 5 -->
+            
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Rakhi
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">PCOD</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-5.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'ebj8_INJPsI')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            
+            <!-- Testimonial Card 6 -->
+            
+            <div
+              class="testimonial-card flex-shrink-0 w-[85%] sm:w-[45%] md:w-[48%] lg:w-[24%] bg-white rounded-xl md:rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 snap-start p-2"
+            >
+              <div class="p-4 md:p-5">
+                <h3 class="text-lg md:text-xl lg:text-2xl text-gray-900 mb-1">
+                  Namrita
+                </h3>
+                <p class="text-gray-600 text-sm md:text-base">Endometriosis</p>
+              </div>
+              <div
+                class="relative pt-[56.25%] overflow-hidden bg-black rounded-xl md:rounded-2xl"
+              >
+                <img loading="lazy"
+                  src="./assets/testimonial-6.webp"
+                  alt="Video Thumbnail"
+                  class="absolute inset-0 w-full h-full object-cover"
+                />
+                <button
+                  onclick="playVideo(this, 'OvQI03UihGI')"
+                  class="play-button absolute top-1/2 left-1/2 z-10 transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-110 hover:bg-gray-100 shadow-lg hover:shadow-xl"
+                  aria-label="Play Video"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="30"
+                    height="30"
+                    viewBox="0 0 24 24"
+                    fill="#1a1a1a"
+                    class="w-8 h-8 md:w-10 md:h-10"
+                  >
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Slider Navigation -->
+          <div class="w-[90%] m-auto flex justify-end items-center gap-6 px-2">
+            <div class="flex gap-3 items-center">
+              <button
+                class="slider-dot w-3 h-3 rounded-full bg-[#1B202180] transition-all duration-300 active"
+                data-slide="0"
+              ></button>
+              <button
+                class="slider-dot w-3 h-3 rounded-full bg-[#1B20211F] hover:bg-gray-400 transition-all duration-300"
+                data-slide="1"
+              ></button>
+              <button
+                class="slider-dot w-3 h-3 rounded-full bg-[#1B20211F] hover:bg-gray-400 transition-all duration-300"
+                data-slide="2"
+              ></button>
+              <button
+                class="slider-dot w-3 h-3 rounded-full bg-[#1B20211F] hover:bg-gray-400 transition-all duration-300"
+                data-slide="3"
+              ></button>
+            </div>
+            <div class="flex gap-3">
+              <button
+                class="arrow-btn prev-btn w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-[#1B20211F] flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-gray-900 hover:text-white hover:border-gray-900 disabled:opacity-50 disabled:cursor-not-allowed"
+                id="prevBtn"
+                aria-label="Previous"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="group-hover:-translate-x-1 transition-transform duration-300"
+                >
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+              <button
+                class="arrow-btn next-btn w-10 h-10 md:w-11 md:h-11 rounded-full bg-gray-100 border border-gray-300 flex items-center justify-center cursor-pointer transition-all duration-300 hover:bg-gray-900 hover:text-white hover:border-gray-900 disabled:opacity-50 disabled:cursor-not-allowed"
+                id="nextBtn"
+                aria-label="Next"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="group-hover:translate-x-1 transition-transform duration-300"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+
+    <!-- Why Aasha Ayurveda Section -->
+    <section
+      class="barlow py-6 md:pt-10 lg:pt-12 bg-cover bg-center bg-no-repeat relative"
+      style="background-image: url('./assets/whyaasha.webp')"
+    >
+      <div class="container w-[90%] mx-auto relative z-10">
+        <div
+          class="flex flex-col lg:flex-row lg:items-start gap-4 lg:gap-8 xl:gap-12"
+        >
+          <!-- Left Side - Heading -->
+          <div class="lg:w-1/2 lg:top-24">
+            <div class="lg:pr-6 xl:pr-10">
+              <h2
+                class="barlow-condensed text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-semibold text-gray-900 leading-tight md:mb-6 lg:mb-8"
+              >
+                Why Aasha Ayurveda?
+              </h2>
+            </div>
+          </div>
+
+          <!-- Right Side - Features List -->
+          <div class="w-[80%] md:w-[60%] lg:w-[38%] self-end lg:self-start">
+            <div
+              class="space-y-2 md:space-y-3 lg:space-y-4 mb-4 md:mb-10 lg:mb-12"
+            >
+              <!-- Feature Item 1 -->
+              <div
+                class="relative lg:left-[20%] bg-white/50 backdrop-blur-[4px] rounded-xl md:rounded-3xl border border-[#0000001F] p-2 sm:p-3 md:p-4 flex items-center gap-3 sm:gap-4 md:gap-5 shadow-sm"
+              >
+                <span
+                  class="bg-white rounded-lg rounded-2xl p-3 lg:px-4 text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-[#7bc87f] min-w-[40px] md:min-w-[50px] leading-none group-hover:scale-110 group-hover:text-[#55B225] transition-all duration-300 flex-shrink-0"
+                >
+                  01
+                </span>
+                <span
+                  class="text-[14px] sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed group-hover:text-gray-800 transition-colors duration-300"
+                >
+                  Expertise in Ayurvedic fertility care
+                </span>
+              </div>
+
+              <!-- Feature Item 2 -->
+              <div
+                class="bg-white/50 backdrop-blur-[4px] rounded-xl md:rounded-2xl md:rounded-3xl border border-[#0000001F] p-2 sm:p-3 md:p-4 flex items-start sm:items-center gap-3 sm:gap-4 md:gap-5 shadow-lg group"
+              >
+                <span
+                  class="bg-white rounded-lg rounded-2xl p-3 lg:px-4 text-2xl sm:text-3xl md:text-4xl font-semibold text-[#7bc87f] min-w-[40px] sm:min-w-[45px] md:min-w-[50px] leading-none"
+                >
+                  02
+                </span>
+                <span
+                  class="text-[14px] sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed"
+                >
+                  Personalised Panchakarma Protocols
+                </span>
+              </div>
+
+              <!-- Feature Item 3 -->
+              <div
+                class="relative lg:left-[20%] bg-white/50 backdrop-blur-[4px] rounded-xl md:rounded-3xl border border-[#0000001F] p-2 sm:p-3 md:p-4 flex items-center gap-3 sm:gap-4 md:gap-5 shadow-sm"
+              >
+                <span
+                  class="bg-white rounded-lg rounded-2xl p-3 lg:px-4 text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-[#7bc87f] min-w-[40px] sm:min-w-[45px] md:min-w-[50px] leading-none group-hover:scale-110 group-hover:text-[#55B225] transition-all duration-300 flex-shrink-0"
+                >
+                  03
+                </span>
+                <span
+                  class="text-[14px] sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed group-hover:text-gray-800 transition-colors duration-300"
+                >
+                  Supper-Specialised Uttar Basti Therapy
+                </span>
+              </div>
+
+              <!-- Feature Item 4 -->
+
+              <div
+                class="bg-white/50 backdrop-blur-[4px] rounded-xl md:rounded-2xl md:rounded-3xl border border-[#0000001F] p-2 sm:p-3 md:p-4 flex items-center gap-3 sm:gap-4 md:gap-5 shadow-lg group"
+              >
+                <span
+                  class="bg-white rounded-lg rounded-2xl p-3 lg:px-4 text-2xl sm:text-3xl md:text-4xl font-semibold text-[#7bc87f] min-w-[40px] sm:min-w-[45px] md:min-w-[50px] leading-none"
+                >
+                  04
+                </span>
+                <span
+                  class="text-[14px] sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed"
+                >
+                  Herbal Medicines
+                </span>
+              </div>
+
+              <!-- Feature Item 5 -->
+              <div
+                class="relative lg:left-[20%] bg-white/50 backdrop-blur-[4px] rounded-xl md:rounded-3xl border border-[#0000001F] p-2 sm:p-3 md:p-4 flex items-center gap-3 sm:gap-4 md:gap-5 shadow-sm"
+              >
+                <span
+                  class="bg-white rounded-lg rounded-2xl p-3 lg:px-4 text-center text-2xl sm:text-3xl md:text-4xl font-semibold text-[#7bc87f] min-w-[40px] sm:min-w-[45px] md:min-w-[50px] leading-none group-hover:scale-110 group-hover:text-[#55B225] transition-all duration-300 flex-shrink-0"
+                >
+                  05
+                </span>
+                <span
+                  class="text-[14px] sm:text-lg md:text-xl lg:text-2xl text-gray-900 leading-relaxed group-hover:text-gray-800 transition-colors duration-300"
+                >
+                  Transparent & affordable consultation
+                </span>
+                <!-- Arrow indicator -->
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="h-5 w-5 sm:h-6 sm:w-6 ml-auto text-gray-400 group-hover:text-[#EE1258] group-hover:translate-x-1 transition-all duration-300 opacity-0 group-hover:opacity-100 flex-shrink-0"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M14 5l7 7m0 0l-7 7m7-7H3"
+                  />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="">
+          <!-- CTA Button -->
+          <div class="justify-self-center mb-4 lg:mb-0">
+            <a
+              href="#appointmentForm"
+              class="relative w-fit mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+            >
+              <div
+                style="
+                  animation: figmaContinuousPulse 2000ms linear infinite;
+                  animation-delay: 1ms;
+                "
+                class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+              ></div>
+
+              Talk to a Fertility Expert
+            </a>
+          </div>
+
+          <!-- Tagline -->
+
+          <p
+            class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg justify-self-center lg:justify-self-end text-white text-sm sm:text-base lg:text-xl"
+          >
+            Experience • Expertise • Individualised Care
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="barlow pb-24 py-4 lg:py-0 relative overflow-hidden">
+      <div class="flex flex-col gap-4">
+        <!-- TOP RIGHT TEXT -->
+
+        <div
+          class="w-[90%] m-auto mt-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-4"
+        >
+          <h3
+            class="barlow-condensed text-2xl md:text-4xl lg:text-[54px] text-black font-semibold"
+          >
+            Meet Our Specialized Ayurveda Doctor
+          </h3>
+          <p class="text-[#1B202180] text-base lg:text-xl text-right">
+            Experienced Ayurvedic doctors<br />
+            specialising in fertility-focused holistic care
+          </p>
+        </div>
+
+        <div
+          class="relative grid lg:grid-cols-2 gap-2 lg:gap-10 md:px-4 lg:px-0"
+        >
+          <div class="relative flex-1 lg:mt-[70px] overflow-hidden">
+            <div
+              class="w-full shadow-[0_0_24px_rgba(0,0,0,0.1)] my-4 md:rounded-full lg:rounded-sm py-4 lg:py-8 font-semibold overflow-hidden"
+            >
+              <div class="relative overflow-hidden">
+                <div
+                  class="whitespace-nowrap inline-block pl-[100%] font-barlow-condensed font-bold leading-[145%] tracking-[0.03em] animate-[marquee_20s_linear_infinite] text-xl sm:text-4xl lg:text-[40px] font-bold inline-block"
+                  style="font-weight: 700"
+                >
+                  <span class="mx-4 md:mx-8 inline-block p-4">
+                    <span class="text-[#EE1258]">फर्टिलिटी</span>
+                    <span class="text-[#55B225]">के लिए, सही</span>
+                    <span class="text-[#EE1258]">जानकारी</span>
+                    <span class="text-[#55B225]">है ज़रूरी</span>
+                  </span>
+
+                  <span class="mx-4 md:mx-8 inline-block p-4">
+                    <span class="text-[#EE1258]">फर्टिलिटी</span>
+                    <span class="text-[#55B225]">के लिए, सही</span>
+                    <span class="text-[#EE1258]">जानकारी</span>
+                    <span class="text-[#55B225]">है ज़रूरी</span>
+                  </span>
+
+                  <span class="mx-4 md:mx-8 inline-block p-4">
+                    <span class="text-[#EE1258]">फर्टिलिटी</span>
+                    <span class="text-[#55B225]">के लिए, सही</span>
+                    <span class="text-[#EE1258]">जानकारी</span>
+                    <span class="text-[#55B225]">है ज़रूरी</span>
+                  </span>
+
+                  <span class="mx-4 md:mx-8 inline-block p-4">
+                    <span class="text-[#EE1258]">फर्टिलिटी</span>
+                    <span class="text-[#55B225]">के लिए, सही</span>
+                    <span class="text-[#EE1258]">जानकारी</span>
+                    <span class="text-[#55B225]">है ज़रूरी</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 justify-end lg:justify-start relative px-4 lg:px-0 px-3 " id="doctorSliderContainer">
+            <!-- Slide 1: Dr. Chanchal Sharma -->
+            <div class="doctor-slide transition-opacity duration-1000 opacity-100 row-start-1 col-start-1 flex flex-col md:flex-row justify-end lg:justify-start items-center md:items-start z-10">
+              <!-- DOCTOR IMAGE -->
+              <div class="md:absolute top-0 -left-5 self-center lg:-translate-x-1/2">
+                <img loading="lazy"
+                  src="./assets/doctor.webp"
+                  alt="Dr. Chanchal Sharma"
+                  class="h-[300px] md:h-[500px] object-contain drop-shadow-2xl pointer-events-none select-none"
+                />
+              </div>
+
+              <div class="flex flex-col md:mt-[100px] md:ml-[60px] w-full md:w-auto items-center md:items-start">
+                <!-- INFO CARD -->
+                <div class="relative overflow-hidden bg-[#FFF5F5] rounded-3xl min-h-[260px] p-8 max-w-md flex flex-col items-center shadow-xl w-full">
+                  <img loading="lazy"
+                    src="./assets/shade.webp"
+                    class="absolute top-0 left-0 z-[5] scale-[1.5]"
+                    alt=""
+                  />
+                  <div class="z-10 flex flex-col items-center text-center justify-center h-full">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">
+                      Dr. Chanchal Sharma
+                    </h3>
+
+                    <p class="md:text-xl text-gray-800 mb-4">MD (AM) BAMS, CGO</p>
+
+                    <p class="text-[14px] md:text-[16px] text-gray-700 leading-relaxed">
+                      Certified in Panchkarma MSC (Biotech), DNHE Ex.<br />
+                      Ayurved Expert at Central Council of Indian Medicine
+                      (Ministry of Ayush)
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+             <!-- Slide 2: Dr. Deepika Sethi -->
+             <div class="doctor-slide transition-opacity duration-1000 opacity-0 row-start-1 col-start-1 flex flex-col md:flex-row justify-end lg:justify-start items-center md:items-start z-0 pointer-events-none">
+              <!-- DOCTOR IMAGE -->
+              <div class="md:absolute top-0 -left-5 self-center lg:-translate-x-1/2">
+                <img loading="lazy"
+                  src="./assets/dr-deepika-sethi.webp"
+                  alt="Dr. Deepika Sethi"
+                  class="h-[300px] md:h-[500px] object-contain drop-shadow-2xl pointer-events-none select-none"
+                />
+              </div>
+
+              <div class="flex flex-col md:mt-[100px] md:ml-[60px] w-full md:w-auto items-center md:items-start">
+                <!-- INFO CARD -->
+                <div class="relative overflow-hidden bg-[#FFF5F5] rounded-3xl min-h-[260px] p-8 max-w-md flex flex-col items-center shadow-xl w-full">
+                  <img loading="lazy"
+                    src="./assets/shade.webp"
+                    class="absolute top-0 left-0 z-[5] scale-[1.5]"
+                    alt=""
+                  />
+                  <div class="z-10 flex flex-col items-center text-center justify-center h-full">
+                    <h3 class="text-xl md:text-2xl font-bold text-gray-900 mb-2">
+                      Dr. Deepika Sethi
+                    </h3>
+
+                    <p class="md:text-xl text-gray-800 mb-4">B.A.M.S., M.D. (Ayu)</p>
+
+                    <p class="text-[14px] md:text-[16px] text-gray-700 leading-relaxed">
+                      Certified in Panchkarma MSC (Biotech), DNHE Ex.<br />
+                      Ayurved Expert at Central Council of Indian Medicine
+                      (Ministry of Ayush)<br/>&nbsp;
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            
+            <!-- Controls (Static Overlay positioned to match View All) -->
+            <div class="row-start-1 mt-16 lg:pb-1 col-start-1 z-20 pointer-events-none flex flex-col md:flex-row justify-end lg:justify-start items-center md:items-start h-full w-full">
+                 <!-- Invisible Spacer for Image column -->
+                 <div class="hidden md:block md:w-[200px] lg:w-[265px]"></div>
+
+                 <!-- Controls Wrapper aligned like the text column -->
+                 <div class="flex flex-col w-full md:w-auto items-center md:items-start md:ml-[60px] md:mt-[100px]">
+                      <!-- Spacer to push controls down to where View All was (Card Height approx) -->
+                      <div class="w-full max-w-md h-[300px] md:h-[280px]"></div> 
+
+                      <!-- Actual Controls -->
+                      <div class="pointer-events-auto self-center md:self-end mt-18 lg:mt-2 flex gap-4 items-center">
+                          <!-- Dots -->
+                          <div class="flex gap-2 mr-2">
+                               <button class="doctor-dot w-3 h-3 rounded-full bg-[#EE1258] transition-all duration-300 active" style="width: 28px; border-radius: 6px;" data-index="0"></button>
+                               <button class="doctor-dot w-3 h-3 rounded-full bg-[#1B20211F] hover:bg-gray-400 transition-all duration-300" data-index="1"></button>
+                          </div>
+                          
+                          <!-- Arrows -->
+                          <div class="flex gap-3">
+                              <button id="docPrevBtn" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-[#EE1258] text-[#EE1258] flex items-center justify-center hover:bg-[#EE1258] hover:text-white transition-all cursor-pointer shadow-sm">
+                                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                              </button>
+                               <button id="docNextBtn" class="w-10 h-10 md:w-11 md:h-11 rounded-full bg-white border border-[#EE1258] text-[#EE1258] flex items-center justify-center hover:bg-[#EE1258] hover:text-white transition-all cursor-pointer shadow-sm">
+                                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                              </button>
+                          </div>
+                      </div>
+                 </div>
+            </div>
+
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="barlow relative min-h-[266px] lg:min-h-[565px] flex items-center py-6"
+    >
+      <!-- COLOR OVERLAY -->
+      <!-- Parent container needs relative positioning -->
+      <div class="absolute inset-0 -z-20">
+        <!-- Image container -->
+        <img loading="lazy"
+          src="./assets/ayurvediccare.webp"
+          alt="Video Thumbnail"
+          class="w-full h-full object-cover object-right lg:object-[30%_30%]"
+        />
+      </div>
+
+      <!-- Gradient overlay on TOP of image -->
+      <div
+        class="absolute inset-0 bg-gradient-to-r from-[#FFF5F5] to-[#FFF5F526] -z-10"
+      >
+        <!-- Gradient only, no image here -->
+      </div>
+
+      <!-- CONTENT -->
+      <div class="relative max-w-[90%] mx-auto w-full">
+        <div class="max-w-1/2">
+          <h2
+            class="barlow-condensed text-2xl sm:text-3xl md:text-4xl lg:text-[54px] lg:leading-[4rem] font-semibold text-gray-900 mb-4 lg:mb-12"
+          >
+            Our Ayurvedic Care Specialties
+          </h2>
+
+          <ul
+            class="flex flex-col gap-2 lg:gap-4 text-[12px] md:text-lg text-gray-700"
+          >
+            <li class="flex items-center gap-3">
+              <img loading="lazy" src="./assets/tick.svg" class="h-[14px]" alt="" />
+
+              Tubal Blockage
+            </li>
+            <li class="flex items-center gap-3">
+              <img loading="lazy" src="./assets/tick.svg" class="h-[14px]" alt="" />
+              Male & Female Fertility Care
+            </li>
+            <li class="flex items-center gap-3">
+              <img loading="lazy" src="./assets/tick.svg" class="h-[14px]" alt="" />
+
+              PCOS / PCOD
+            </li>
+            <li class="flex items-center gap-3">
+              <img loading="lazy" src="./assets/tick.svg" class="h-[14px]" alt="" />
+
+              Low / High AMH
+            </li>
+            <li class="flex items-center gap-3">
+              <img loading="lazy" src="./assets/tick.svg" class="h-[14px]" alt="" />
+
+              Endometriosis & Thin Endometrium
+            </li>
+          </ul>
+
+          <!-- CTA -->
+          <a
+            href="#appointmentForm"
+            class="relative w-fit mt-4 md:mt-12 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+          >
+            <div
+              style="
+                animation: figmaContinuousPulse 2000ms linear infinite;
+                animation-delay: 1ms;
+              "
+              class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+            ></div>
+
+            Talk to a Fertility Expert
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="barlow py-8 md:py-10 bg-white w-[90%] mx-auto">
+      <div class="container mx-auto">
+        <!-- Section Header -->
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 lg:gap-4 mb-8 md:mb-10 lg:mb-12"
+        >
+          <div class="w-full sm:w-1/2">
+            <h2
+              class="barlow-condensed text-2xl sm:text-3xl md:text-4xl lg:text-[54px] font-semibold text-gray-900 leading-tight"
+            >
+              Gallery
+            </h2>
+          </div>
+          <div class="w-full lg:w-1/2 text-right">
+            <p
+              class="text-[#1B202150] text-[14px] md:text-lg lg:text-xl font-medium"
+            >
+              Asha Ayurveda Fertility Clinic
+            </p>
+          </div>
+        </div>
+
+        <!-- Gallery Grid -->
+        <div
+          class="grid grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mb-6 md:mb-8"
+        >
+          <!-- Gallery Item 1 -->
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 2 -->
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery2.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 3 -->
+
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery3.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 4 -->
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery4.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 5 -->
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery5.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 6 -->
+          <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery6.webp"
+                alt="Family Photo 1"
+                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+          </div>
+
+          <!-- Gallery Item 2 -->
+          <!-- <div
+            class="gallery-item relative overflow-hidden rounded-xl md:rounded-2xl lg:rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 group cursor-pointer"
+          >
+            <div class="aspect-square overflow-hidden">
+              <img loading="lazy"
+                src="./assets/gallery.webp"
+                alt="Family Photo 2"
+                class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+              />
+            </div>
+            <div
+              class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4 md:p-6"
+            >
+              <div
+                class="text-white transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300"
+              >
+                <h3 class="font-semibold text-lg md:text-xl">
+                  Happy Family Moments
+                </h3>
+                <p class="text-white/80 text-sm md:text-base">
+                  Celebrating new beginnings
+                </p>
+              </div>
+            </div>
+          </div> -->
+        </div>
+
+        <!-- View All Button -->
+        <div class="text-center">
+          <div class="self-center md:self-end mt-6 lg:mt-10">
+            <!-- <button
+              class="border-2 border-pink-600 text-pink-600 px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full font-semibold hover:bg-[#EE1258] hover:text-white transition"
+            >
+              View All
+            </button>-->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="barlow bg-[#fff4f2] py-4 md:py-10 overflow-hidden">
+      <div class="mx-auto">
+        <div
+          class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center"
+        >
+          <!-- LEFT CONTENT -->
+          <div class="lg:ml-[10%] w-[90%] mx-auto">
+            <h2
+              class="barlow-condensed text-2xl sm:text-3xl md:text-4xl lg:text-6xl font-semibold text-gray-900 mb-2 lg:mb-4"
+            >
+              Get the care you deserve
+            </h2>
+
+            <h3
+              class="barlow-condensed text-xl md:text-2xl lg:text-4xl font-semibold mb-2 lg:mb-6"
+            >
+              <span class="text-[#EE1258]">Awards &</span>
+              <span class="text-[#55B225]"> Certifications</span>
+            </h3>
+
+            <p
+              class="text-[#1B2021] text-[12px] lg:text-xl lg:max-w-[80%] mb-4 lg:mb-8 leading-relaxed"
+            >
+              Our awards and certifications reflect our commitment to ethical
+              practices, quality care, and professional standards in Ayurveda
+              healthcare.
+            </p>
+
+            <!--<button
+              class="border-2 border-pink-600 text-pink-600 px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full font-semibold hover:bg-[#EE1258] hover:text-white transition"
+            >
+              View All
+            </button>-->
+          </div>
+
+          <!-- RIGHT SLIDER -->
+          <div class="relative overflow-hidden slider-wrapper">
+            <div class="flex gap-2 lg:gap-6 w-max slider-track">
+              <!-- SLIDE SET 1 -->
+              <img loading="lazy"
+                src="./assets/award1.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+              <img loading="lazy"
+                src="./assets/award2.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+              <img loading="lazy"
+                src="./assets/award3.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+
+              <!-- SLIDE SET 2 (Duplicate for infinite loop) -->
+              <img loading="lazy"
+                src="./assets/award1.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+              <img loading="lazy"
+                src="./assets/award2.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+              <img loading="lazy"
+                src="./assets/award3.webp"
+                class="w-[10rem] h-[10rem] rounded-lg lg:w-72 lg:h-80 lg:rounded-3xl object-cover shadow-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="barlow w-[90%] mx-auto my-8 lg:my-12 relative">
+      <img loading="lazy"
+        src="./assets/faq1.webp"
+        alt="Happy Family"
+        class="absolute inset-0 h-full -z-10 w-full object-cover bg-no-repeat"
+      />
+      <div
+        class="rounded-[32px] z-1 p-6 lg:p-12 w-full h-full shadow-xl bg-gradient-to-br from-white/90 to-[#fff1ed]/95"
+      >
+        <!-- Title -->
+        <h2
+          class="barlow-condensed text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-8 text-gray-900"
+        >
+          FAQs
+        </h2>
+
+        <div class="">
+          <!-- FAQ Item -->
+          <div class="border-b border-black/10 py-5">
+            <button
+              class="faq-btn w-full flex justify-between items-center text-left"
+            >
+              <span class="faq-title text-sm md:text-lg text-gray-900">
+                What approach does Aasha Ayurveda follow?
+              </span>
+              <span class="faq-icon text-3xl font-light">−</span>
+            </button>
+
+            <div
+              class="faq-content mt-2 md:mt-4 text-xs md:text-base text-gray-700 leading-relaxed"
+            >
+              Hum sirf ilaj nahi karte, pehle aapko taiyar aur aware karte hain,
+              kyunki ek samajhdar patient hi jaldi theek hota hai.
+            </div>
+          </div>
+
+          <!-- FAQ Item -->
+          <div class="border-b border-black/10 py-5">
+            <button
+              class="faq-btn w-full flex justify-between items-center text-left"
+            >
+              <span class="faq-title text-sm md:text-lg text-gray-900">
+                What kind of therapies does Aasha Ayurveda offer?
+              </span>
+              <span class="faq-icon text-3xl font-light">+</span>
+            </button>
+
+            <div
+              class="faq-content mt-2 md:mt-4 text-xs md:text-base text-gray-700 leading-relaxed hidden"
+            >
+              Aasha Ayurveda offers Panchakarma, herbal medicines, diet plans,
+              and holistic therapies.
+            </div>
+          </div>
+
+          <!-- FAQ Item -->
+          <div class="border-b border-black/10 py-5">
+            <button
+              class="faq-btn w-full flex justify-between items-center text-left"
+            >
+              <span class="faq-title text-sm md:text-lg text-gray-900">
+                Is Ayurvedic care safe?
+              </span>
+              <span class="faq-icon text-3xl font-light">+</span>
+            </button>
+
+            <div
+              class="faq-content mt-2 md:mt-4 text-xs md:text-base text-gray-700 leading-relaxed hidden"
+            >
+              Yes, Ayurvedic care is safe when done under professional guidance
+              with personalized treatments.
+            </div>
+          </div>
+
+          <!-- FAQ Item -->
+          <div class="border-b border-black/10 py-5">
+            <button
+              class="faq-btn w-full flex justify-between items-center text-left"
+            >
+              <span class="faq-title text-sm md:text-lg text-gray-900">
+                How can I book an appointment at Aasha Ayurveda?
+              </span>
+              <span class="faq-icon text-3xl font-light">+</span>
+            </button>
+
+            <div
+              class="faq-content mt-2 md:mt-4 text-xs md:text-base text-gray-700 leading-relaxed hidden"
+            >
+              You can book via phone, website, or by visiting the clinic
+              directly.
+            </div>
+          </div>
+
+          <!-- FAQ Item -->
+          <div class="py-5">
+            <button
+              class="faq-btn w-full flex justify-between items-center text-left"
+            >
+              <span class="faq-title text-sm md:text-lg text-gray-900">
+                What is Uttarabasti in Ayurveda?
+              </span>
+              <span class="faq-icon text-3xl font-light">+</span>
+            </button>
+
+            <div
+              class="faq-content mt-2 md:mt-4 text-xs md:text-base text-gray-700 leading-relaxed hidden"
+            >
+              Uttarabasti is a specialized Panchakarma therapy used for
+              reproductive and urinary health.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <div class="barlow relative">
+      <div class="absolute bottom-0 bg-[#1B2021] w-full h-[50%]"></div>
+      <section class="max-w-[90%] mx-auto pt-2">
+        <div
+          style="
+            background-image: linear-gradient(#f8ffe5f2, #f8ffe5c6),
+              url('./assets/footer.webp');
+            background-size: cover;
+            background-position: center;
+          "
+          class="rounded-[12px] md:rounded-[36px] p-8 md:p-14 backdrop-blur-xl shadow-xl"
+        >
+          <div class="lg:w-[70%] m-auto grid lg:grid-cols-2 gap-4 lg:gap-12">
+            <!-- Left Content -->
+            <div>
+              <h2
+                class="barlow-condensed lg:hidden text-3xl md:text-4xl lg:text-[40px] lg:leading-[3rem] font-semibold text-black leading-snug"
+              >
+                Begin Your Personalized Fertility Consultation Today
+              </h2>
+
+              <h2
+                class="barlow-condensed hidden lg:flex text-3xl md:text-4xl lg:text-[40px] lg:leading-[3rem] font-semibold text-black leading-snug"
+              >
+                Begin Your<br />
+                Personalized Fertility<br />
+                Consultation Today
+              </h2>
+
+              <p
+                class="hidden lg:flex mt-4 md:mt-8 text-sm md:text-lg lg:text-[1rem] text-[#1B202160]"
+              >
+                No need to worry, your data is 100% Safe with us!
+              </p>
+            </div>
+
+            <!-- Right Form -->
+
+            <form id="appointmentForm" class="appointment-form space-y-4" method="POST">
+                <input type="hidden" name="csrf_token" value="<?php echo session_id() ?>">
+              <div>
+                <label class="">Full Name</label>
+                <input
+                  type="text"
+                  id="full_name"
+                  name="full_name"
+                  placeholder="Enter your full name"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                  required
+                />
+                <div id="nameError" class="text-red-500 text-xs mt-1 hidden">
+                  Please enter a valid name (min 2 characters)
+                </div>
+              </div>
+
+              <div>
+                <label class="">Phone Number</label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone_number"
+                  placeholder="Enter your phone number"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                  required
+                />
+                <div id="phoneError" class="text-red-500 text-xs mt-1 hidden">
+                  Please enter a valid 10-digit phone number
+                </div>
+              </div>
+
+              <div>
+                <label
+                  class="flex items-start gap-2 text-xs lg:text-base text-gray-700"
+                >
+                  <input
+                    type="checkbox"
+                    id="privacy_check"
+                    name="privacy_agreement"
+                    class="h-[20px] w-[20px] mt-1 accent-[#EE1258]"
+                    required
+                  />
+                  <span>
+                    By clicking, you agree to our
+                    <a href="#" class="text-blue-600 underline"
+                      >Privacy Policy</a
+                    >
+                    and marketing communication
+                  </span>
+                </label>
+                <div
+                  id="checkboxError"
+                  class="text-red-600 text-xs mt-1 hidden"
+                >
+                  You must agree to the terms
+                </div>
+              </div>
+
+              <!-- Success/Error Messages (Hidden by default) -->
+              <div
+                id="successMessage"
+                class="hidden p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg"
+              >
+                Thank you! Your appointment request has been submitted
+                successfully.
+              </div>
+              <div
+                id="errorMessage"
+                class="hidden p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg"
+              >
+                Something went wrong. Please try again later.
+              </div>
+
+              <button
+                type="submit"
+                class="relative w-full flex justify-center mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl cursor-pointer"
+                id="submitBtn"
+              >
+                <div
+                  style="
+                    animation: figmaContinuousPulse 2000ms linear infinite;
+                    animation-delay: 1ms;
+                  "
+                  class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+                ></div>
+                <span id="submitText">Book an Appointment</span>
+                <span id="loadingSpinner" class="hidden">
+                  <svg
+                    class="animate-spin h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      class="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      stroke-width="4"
+                    ></circle>
+                    <path
+                      class="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                    ></path>
+                  </svg>
+                </span>
+              </button>
+            </form>
+            <!-- <form class="space-y-4">
+              <div>
+                <label class="">Full Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+              </div>
+
+              <div>
+                <label class="">Phone Number</label>
+                <input
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+              </div>
+
+              <label
+                class="flex items-start gap-2 text-xs lg:text-base text-gray-700"
+              >
+                <input
+                  type="checkbox"
+                  checked
+                  class="h-[20px] w-[20px] mt-1 accent-[#EE1258]"
+                />
+                <span>
+                  By clicking, you agree to our
+                  <a href="#" class="text-blue-600 underline">Privacy Policy</a>
+                  and marketing communication
+                </span>
+              </label>
+
+              <a
+                href="#contact"
+                class="relative w-full flex justify-center mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+              >
+                <div
+                  style="
+                    animation: figmaContinuousPulse 2000ms linear infinite;
+                    animation-delay: 1ms;
+                  "
+                  class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+                ></div>
+
+                Book an Appointment
+              </a>
+            </form> -->
+
+            <p
+              class="lg:hidden mt-2 text-xs text-center md:text-lg lg:text-[1rem] text-[#1B202160]"
+            >
+              No need to worry, your data is 100% Safe with us!
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="barlow bg-[#1B2021] text-gray-400 mb-[56px]">
+      <div class="max-w-[90%] mx-auto py-6">
+        <h4 class="text-white text-xl mb-3">Medical Disclaimer</h4>
+
+        <p class="text-xs md:text-sm leading-relaxed">
+          Aasha Ayurveda provides Ayurvedic consultation and supportive care for
+          fertility and reproductive health. Outcomes vary from individual to
+          individual. This website does not promise guaranteed results.
+          Treatments are not a substitute for emergency medical care. Always
+          consult your physician before starting any treatment.
+        </p>
+
+        <div
+          class="border-t border-white/10 mt-8 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs"
+        >
+          <div class="flex gap-4 uppercase">
+            <a href="#" class="hover:text-white">Privacy Policy</a>
+            <span>|</span>
+            <a href="#" class="hover:text-white">Terms & Condition</a>
+          </div>
+
+          <p class="lg:text-lg text-white">
+            ©2025. AYURVEDIC CENTER. ALL RIGHTS RESERVED
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <div
+      class="barlow flex fixed bottom-0 flex justify-center h-[56px] w-full bg-white z-20"
+    >
+      <div class="fixed bottom-[10%] right-[6%] z-20">
+        <div
+          style="
+            animation: whatsappContinuousPulse 5000ms linear infinite;
+            animation-delay: 3000ms;
+          "
+          class="absolute top-1/2 left-1/2 w-full h-full bg-[#F8FFE5] rounded-full -z-10"
+        ></div>
+        <a href="https://wa.me/9811773770"><img loading="lazy"
+          src="./assets/whatsapp.webp"
+          class="w-[80px] h-[80px] bg-white rounded-full"
+          alt="Whatapp Icon"
+        /></a>
+      </div>
+
+      <div
+        id="scrollToTopBtn"
+        class="hidden md:flex absolute right-5 bg-white shadow-lg -translate-y-1/2 flex justify-center items-center rounded-full w-[50px] h-[50px] hover:bg-[#FFF5F5]"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="25"
+          height="25"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="group-hover:-translate-y-1 transition-transform duration-300"
+        >
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </div>
+
+      <a
+        href="tel:+919811773770"
+        class="relative w-1/2 md:w-auto flex items-center justify-center hover:bg-[#FFF5F5] gap-2 text-black px-5 md:px-16 py-4 text-sm md:text-base lg:text-lg"
+      >
+        <img loading="lazy"
+          src="./assets/phoneicon2.svg"
+          alt=""
+          srcset=""
+          class="w-4 h-4 md:w-5 md:h-5"
+        />
+
+        +91 9811773770
+      </a>
+
+      <!-- <a
+        href="#contact"
+        class="relative w-fit flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-5 md:px-12 py-4 text-sm lg:text-xl"
+      >
+        Talk to a Fertility Expert
+      </a> -->
+
+      <a
+        href="#appointmentForm"
+        class="relative barlow w-1/2 md:w-auto flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-5 md:px-16 py-[0.6rem] lg:py-4 text-sm md:text-base lg:text-xl"
+      >
+        Talk to a Fertility Expert
+      </a>
+    </div>
+
+    <!-- Modal  -->
+
+    <div id="modalOverlay" class="modal-overlay">
+      <div class="modal-content max-[90%] md:max-w-[80%] lg:max-w-[70%]">
+        <div
+          style="
+            background-image: linear-gradient(#f8ffe5f2, #f8ffe5c6),
+              url('./assets/footer.webp');
+            background-size: cover;
+            background-position: center;
+          "
+          class="rounded-[12px] md:rounded-[36px] p-8 md:p-14 backdrop-blur-xl shadow-xl"
+        >
+          <div class="lg:w-[80%] m-auto grid lg:grid-cols-2 gap-4 lg:gap-12">
+            <!-- Left Content -->
+            <div>
+              <h2
+                class="barlow-condensed lg:hidden text-3xl md:text-4xl lg:text-[40px] lg:leading-[3rem] font-semibold text-black leading-snug"
+              >
+                Begin Your Personalized Fertility Consultation Today
+              </h2>
+
+              <h2
+                class="barlow-condensed hidden lg:flex text-3xl md:text-4xl lg:text-[40px] lg:leading-[3rem] font-semibold text-black leading-snug"
+              >
+                Begin Your<br />
+                Personalized Fertility<br />
+                Consultation Today
+              </h2>
+
+              <p
+                class="hidden lg:flex mt-4 md:mt-8 text-sm md:text-lg lg:text-[1rem] text-[#1B202160]"
+              >
+                No need to worry, your data is 100% Safe with us!
+              </p>
+            </div>
+
+            <!-- Right Form -->
+            <form class="appointment-form space-y-4">
+               <input type="hidden" name="csrf_token" value="<?php echo session_id() ?>">
+              <div>
+                <label class="">Full Name</label>
+                <input
+                  type="text"
+                  name="full_name"
+                  placeholder="Enter your full name"
+                  required
+                  minlength="3"
+                  maxlength="100"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+                <div
+                  class="error-message name-error text-red-500 text-xs mt-1 hidden"
+                ></div>
+              </div>
+
+              <div>
+                <label class="">Phone Number</label>
+                <input
+                  type="tel"
+                  name="phone_number"
+                  placeholder="Enter your phone number"
+                  required
+                  pattern="[0-9]{10}"
+                  maxlength="10"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+                <div
+                  class="error-message phone-error text-red-500 text-xs mt-1 hidden"
+                ></div>
+              </div>
+
+              <label
+                class="flex items-start gap-2 text-xs lg:text-base text-gray-700"
+              >
+                <input
+                  type="checkbox"
+                  name="privacy_agreement"
+                  required
+                  class="h-[20px] w-[20px] mt-1 accent-[#EE1258]"
+                />
+                <span>
+                  By clicking, you agree to our
+                  <a href="#" class="text-blue-600 underline">Privacy Policy</a>
+                  and marketing communication
+                </span>
+              </label>
+              <div
+                class="error-message checkbox-error text-red-500 text-xs mt-1 hidden"
+              ></div>
+
+              <button
+                type="submit"
+                class="relative w-full flex justify-center mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C5124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+              >
+                <div
+                  style="
+                    animation: figmaContinuousPulse 2000ms linear infinite;
+                    animation-delay: 1ms;
+                  "
+                  class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+                ></div>
+                Book an Appointment
+              </button>
+
+              <!-- Success/Error message container -->
+              <div class="form-message mt-4 p-3 rounded-lg hidden"></div>
+            </form>
+
+            <!-- <form class="space-y-4">
+              <div>
+                <label class="">Full Name</label>
+                <input
+                  type="text"
+                  placeholder="Enter your full name"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+              </div>
+
+              <div>
+                <label class="">Phone Number</label>
+                <input
+                  type="tel"
+                  placeholder="Enter your phone number"
+                  class="w-full mt-1 rounded-lg border border-[#1616161F] placeholder-[#CACACA] bg-transparent px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-pink-500"
+                />
+              </div>
+
+              <label
+                class="flex items-start gap-2 text-xs lg:text-base text-gray-700"
+              >
+                <input
+                  type="checkbox"
+                  checked
+                  class="h-[20px] w-[20px] mt-1 accent-[#EE1258]"
+                />
+                <span>
+                  By clicking, you agree to our
+                  <a href="#" class="text-blue-600 underline">Privacy Policy</a>
+                  and marketing communication
+                </span>
+              </label>
+
+              <a
+                href="#contact"
+                class="relative w-full flex justify-center mt-2 md:mt-8 flex items-center gap-2 bg-[#EE1258] hover:bg-[#C3124A] transition text-white font-semibold px-8 md:px-5 md:px-12 lg:px-16 py-3 lg:py-4 rounded-full text-base lg:text-xl"
+              >
+                <div
+                  style="
+                    animation: figmaContinuousPulse 2000ms linear infinite;
+                    animation-delay: 1ms;
+                  "
+                  class="barlow absolute top-1/2 left-1/2 w-full h-full bg-[#EE125866] rounded-full -z-10"
+                ></div>
+
+                Book an Appointment
+              </a>
+            </form> -->
+
+            <p
+              class="lg:hidden mt-2 text-xs text-center md:text-lg lg:text-[1rem] text-[#1B202160]"
+            >
+              No need to worry, your data is 100% Safe with us!
+            </p>
+
+            <!-- Close Button (Optional) -->
+            <button
+              id="closeModalBtn"
+              class="absolute top-3 right-5 md:top-4 md:right-8 text-gray-500 hover:text-gray-700 text-4xl lg:text-5xl"
+              style="z-index: 10"
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script defer>
+      // Enhanced JavaScript for better functionality
+
+      function playVideo(element, videoId) {
+            const container = element.parentElement;
+            container.innerHTML = `<iframe loading="lazy" 
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" 
+            class="absolute inset-0 w-full h-full" 
+            frameborder="0" 
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+            allowfullscreen>
+            </iframe>`;
+        }
+        
+      document.addEventListener("DOMContentLoaded", function () {
+        const scrollToTopBtn = document.getElementById("scrollToTopBtn");
+
+        // Add click event listener
+        if (scrollToTopBtn) {
+          scrollToTopBtn.addEventListener("click", function () {
+            // Smooth scroll to top
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth",
+            });
+
+            // Alternative method for better browser compatibility
+            // document.documentElement.scrollTo({
+            //   top: 0,
+            //   behavior: 'smooth'
+            // });
+          });
+        }
+
+        // Testimonials Slider
+        const testimonialsSlider =
+          document.getElementById("testimonialsSlider");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const dots = document.querySelectorAll(".slider-dot");
+
+        if (testimonialsSlider && prevBtn && nextBtn) {
+          let currentSlide = 0;
+          const cards =
+            testimonialsSlider.querySelectorAll(".testimonial-card");
+
+          function getCardsPerView() {
+            if (window.innerWidth >= 1024) return 4; // lg
+            if (window.innerWidth >= 768) return 2; // md
+            if (window.innerWidth >= 640) return 2; // sm
+            return 1; // xs
+          }
+
+          function updateSlider() {
+            const cardWidth = cards[0].offsetWidth;
+            const gap = window.innerWidth >= 768 ? 24 : 16;
+            const scrollPosition = currentSlide * (cardWidth + gap);
+            testimonialsSlider.scrollLeft = scrollPosition;
+
+            // Update dots
+            dots.forEach((dot, index) => {
+              if (index === currentSlide) {
+                dot.classList.add("active");
+                dot.classList.remove("bg-gray-300", "hover:bg-gray-400");
+                dot.classList.add("bg-[#1B202180]");
+                dot.style.width = "28px";
+                dot.style.borderRadius = "6px";
+              } else {
+                dot.classList.remove("active");
+                dot.classList.remove("bg-[#1B202180]");
+                dot.classList.add("bg-gray-300", "hover:bg-gray-400");
+                dot.style.width = "12px";
+                dot.style.borderRadius = "50%";
+              }
+            });
+
+            // Update button states
+            const cardsPerView = getCardsPerView();
+            const maxSlide = Math.max(0, cards.length - cardsPerView);
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide >= maxSlide;
+          }
+
+          // Dot click handlers
+          dots.forEach((dot, index) => {
+            dot.addEventListener("click", () => {
+              currentSlide = index;
+              updateSlider();
+            });
+          });
+
+          // Previous button
+          prevBtn.addEventListener("click", () => {
+            if (currentSlide > 0) {
+              currentSlide--;
+              updateSlider();
+            }
+          });
+
+          // Next button
+          nextBtn.addEventListener("click", () => {
+            const cardsPerView = getCardsPerView();
+            const maxSlide = Math.max(0, cards.length - cardsPerView);
+            if (currentSlide < maxSlide) {
+              currentSlide++;
+              updateSlider();
+            }
+          });
+
+          // Touch swipe support for mobile
+          let touchStartX = 0;
+          let touchEndX = 0;
+
+          testimonialsSlider.addEventListener("touchstart", (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+          });
+
+          testimonialsSlider.addEventListener("touchend", (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+          });
+
+          function handleSwipe() {
+            const swipeThreshold = 50;
+            const diff = touchStartX - touchEndX;
+
+            if (Math.abs(diff) > swipeThreshold) {
+              if (diff > 0) {
+                // Swipe left - next
+                nextBtn.click();
+              } else {
+                // Swipe right - previous
+                prevBtn.click();
+              }
+            }
+          }
+
+          // Keyboard navigation
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "ArrowLeft") prevBtn.click();
+            if (e.key === "ArrowRight") nextBtn.click();
+          });
+
+          // Initialize
+          updateSlider();
+
+          // Responsive update on resize
+          let resizeTimer;
+          window.addEventListener("resize", () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+              updateSlider();
+            }, 150);
+          });
+        }
+
+        // Pause/Resume marquee animation on hover
+        const newsSlider = document.querySelector(".news-channels-slider");
+        if (newsSlider) {
+          const marquee = newsSlider.querySelector(".animate-marquee");
+
+          newsSlider.addEventListener("mouseenter", () => {
+            marquee.style.animationPlayState = "paused";
+          });
+
+          newsSlider.addEventListener("mouseleave", () => {
+            marquee.style.animationPlayState = "running";
+          });
+        }
+
+        // FAQ Accordion
+        const buttons = document.querySelectorAll(".faq-btn");
+
+        buttons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector(".faq-icon");
+            const title = btn.querySelector(".faq-title"); // Get the title span
+
+            // Toggle the current item
+            content.classList.toggle("hidden");
+
+            // Toggle font-semibold class based on content visibility
+            title.classList.toggle(
+              "font-semibold",
+              !content.classList.contains("hidden")
+            );
+
+            // Update the icon
+            icon.textContent = content.classList.contains("hidden") ? "+" : "−";
+
+            // Optional: Smooth height transition (if not using Tailwind)
+            if (!content.classList.contains("hidden")) {
+              content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+              content.style.maxHeight = null;
+            }
+          });
+
+          // Initialize font-semibold based on initial state
+          const content = btn.nextElementSibling;
+          const title = btn.querySelector(".faq-title");
+
+          // Set initial font-semibold state
+          title.classList.toggle(
+            "font-semibold",
+            !content.classList.contains("hidden")
+          );
+
+          // Optional: Initialize max-height if using smooth transitions
+          if (!content.classList.contains("hidden")) {
+            content.style.maxHeight = content.scrollHeight + "px";
+          }
+        });
+      });
+      
+      // Doctor Slider functionality with Drag
+          const doctorSlides = document.querySelectorAll('.doctor-slide');
+          const sliderContainer = document.getElementById('doctorSliderContainer');
+
+          if (doctorSlides.length > 0 && sliderContainer) {
+            let currentDoctorSlide = 0;
+            const doctorSlideIntervalTime = 4000; // 4 seconds
+            let doctorSlideInterval;
+
+            function showSlide(index) {
+                // Determine direction for smooth transition if needed, or just fade
+                doctorSlides.forEach((slide, i) => {
+                    if (i === index) {
+                        slide.classList.remove('opacity-0', 'z-0', 'pointer-events-none');
+                        slide.classList.add('opacity-100', 'z-10');
+                    } else {
+                        slide.classList.remove('opacity-100', 'z-10');
+                        slide.classList.add('opacity-0', 'z-0', 'pointer-events-none');
+                    }
+                });
+                
+                // Update Dots removed since we only use arrows now per design request (implied by "same color" referring to buttons usually)
+                // Actually user said "place in this manner" - keeping simple arrows is cleaner if mimics View All button area.
+                // But I will keep dots logic just in case, but Hidden in HTML above.
+                // Wait, if I removed dots from HTML, I should remove logic updates to avoid errors?
+                // Or just keep logic and let it fail silently (selectors won't find elements).
+                // Better: Remove Dots Logic to be clean.
+                
+                // Update Dots
+                const dots = document.querySelectorAll('.doctor-dot');
+                dots.forEach((dot, i) => {
+                    if (i === index) {
+                        dot.classList.add('active', 'bg-[#EE1258]');
+                        dot.classList.remove('bg-[#1B20211F]');
+                         dot.style.width = "28px";
+                         dot.style.borderRadius = "6px";
+                    } else {
+                        dot.classList.remove('active', 'bg-[#EE1258]');
+                        dot.classList.add('bg-[#1B20211F]');
+                         dot.style.width = "12px";
+                         dot.style.borderRadius = "50%";
+                    }
+                });
+                
+                currentDoctorSlide = index;
+            }
+
+            function nextSlide() {
+                let nextIndex = (currentDoctorSlide + 1) % doctorSlides.length;
+                showSlide(nextIndex);
+            }
+
+            function prevSlide() {
+                let prevIndex = (currentDoctorSlide - 1 + doctorSlides.length) % doctorSlides.length;
+                showSlide(prevIndex);
+            }
+
+            function startAutoSlide() {
+                clearInterval(doctorSlideInterval);
+                doctorSlideInterval = setInterval(nextSlide, doctorSlideIntervalTime);
+            }
+
+            startAutoSlide(); // Start initially
+            
+            // Event Listeners for Controls
+            const docPrevBtn = document.getElementById('docPrevBtn');
+            const docNextBtn = document.getElementById('docNextBtn');
+            const docDots = document.querySelectorAll('.doctor-dot');
+            
+            if(docPrevBtn) docPrevBtn.addEventListener('click', () => {
+                prevSlide();
+                startAutoSlide();
+            });
+            
+            if(docNextBtn) docNextBtn.addEventListener('click', () => {
+                nextSlide();
+                startAutoSlide();
+            });
+            
+            docDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    showSlide(index);
+                    startAutoSlide();
+                });
+            });
+
+            // Drag Functionality
+            let isDragging = false;
+            let startPos = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            let animationID;
+            
+            // Touch events
+            sliderContainer.addEventListener('touchstart', touchStart);
+            sliderContainer.addEventListener('touchend', touchEnd);
+            sliderContainer.addEventListener('touchmove', touchMove);
+
+            // Mouse events
+            sliderContainer.addEventListener('mousedown', touchStart);
+            sliderContainer.addEventListener('mouseup', touchEnd);
+            sliderContainer.addEventListener('mouseleave', () => {
+                 if (isDragging) touchEnd();
+            });
+            sliderContainer.addEventListener('mousemove', touchMove);
+
+            // // Prevent context menu
+            // window.oncontextmenu = function(event) {
+            //     event.preventDefault();
+            //     event.stopPropagation();
+            //     return false;
+            // }
+
+            function touchStart(index) {
+                return function(event) {
+                    isDragging = true;
+                    clearInterval(doctorSlideInterval); // Stop auto slide on interaction
+                    startPos = getPositionX(event);
+                    sliderContainer.style.cursor = 'grabbing';
+                }
+            }
+
+            function touchEnd() {
+                isDragging = false;
+                const movedBy = currentTranslate - startPos;
+                
+                // Threshold to change slide
+                if (movedBy < -50) {
+                     nextSlide();
+                } else if (movedBy > 50) {
+                     prevSlide();
+                }
+
+                sliderContainer.style.cursor = 'grab';
+                startAutoSlide(); // Restart auto slide
+            }
+
+            function touchMove(event) {
+                if (isDragging) {
+                    currentTranslate = getPositionX(event);
+                }
+            }
+
+            function getPositionX(event) {
+                return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+            }
+
+            // Set initial cursor
+            sliderContainer.style.cursor = 'grab';
+          }
+
+      // model js ---------------------------------------------------
+
+      const modalOverlay = document.getElementById("modalOverlay");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+
+      // Function to show modal
+      function showModal() {
+        modalOverlay.classList.add("active");
+        document.body.style.overflow = "hidden"; // Prevent scrolling
+      }
+
+      // Function to hide modal
+      function hideModal() {
+        modalOverlay.classList.remove("active");
+        document.body.style.overflow = "auto"; // Restore scrolling
+      }
+
+      // Show modal after 12 seconds
+      setTimeout(showModal, 12000);
+
+      // Close modal when clicking outside
+      modalOverlay.addEventListener("click", function (e) {
+        if (e.target === modalOverlay) {
+          hideModal();
+        }
+      });
+
+      // Close modal when clicking close button
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener("click", hideModal);
+      }
+
+      // Close modal with Escape key
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modalOverlay.classList.contains("active")) {
+          hideModal();
+        }
+      });
+
+      // Prevent form submission from closing modal (optional)
+      const form = modalOverlay.querySelector("form");
+      if (form) {
+        form.addEventListener("click", function (e) {
+          e.stopPropagation();
+        });
+      }
+
+      //Form submission
+      document.addEventListener("DOMContentLoaded", function () {
+        // Handle all appointment forms
+        const appointmentForms = document.querySelectorAll(".appointment-form");
+
+        appointmentForms.forEach((form) => {
+          // Form submit event
+          form.addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            // Reset previous messages
+            resetFormMessages(form);
+
+            // Get form data
+            const formData = new FormData(form);
+            const name = formData.get("full_name").trim();
+            const phone = formData.get("phone_number").trim();
+            const csrf_token = formData.get("csrf_token").trim();
+            
+            const privacyAgreed = form.querySelector(
+              '[name="privacy_agreement"]'
+            ).checked;
+
+            let isValid = true;
+
+            // Name validation
+            if (!name || name.length < 3) {
+              showFieldError(
+                form,
+                "name",
+                "Please enter a valid name (minimum 3 characters)"
+              );
+              isValid = false;
+            }
+
+            // Phone validation
+            const phoneRegex = /^[6-9]\d{9}$/;
+            if (!phone || !phoneRegex.test(phone)) {
+              showFieldError(
+                form,
+                "phone",
+                "Please enter a valid 10-digit Indian phone number"
+              );
+              isValid = false;
+            }
+
+            // Checkbox validation
+            if (!privacyAgreed) {
+              showFieldError(
+                form,
+                "checkbox",
+                "You must agree to the privacy policy"
+              );
+              isValid = false;
+            }
+
+            if (isValid) {
+              // Disable submit button
+              const submitBtn = form.querySelector('button[type="submit"]');
+              const originalText = submitBtn.innerHTML;
+              const originalBg = submitBtn.style.backgroundColor;
+
+              submitBtn.innerHTML = "Processing...";
+              submitBtn.disabled = true;
+              submitBtn.style.backgroundColor = "#9a9a9a";
+
+              try {
+                // Check if running via file:// protocol (local file)
+                if (window.location.protocol === 'file:') {
+                  showFormMessage(
+                    form,
+                    "❌ This form requires a web server to function. Please use a local server (e.g., XAMPP, WAMP, or run 'php -S localhost:8000' in this directory).",
+                    "error"
+                  );
+                  submitBtn.innerHTML = originalText;
+                  submitBtn.disabled = false;
+                  submitBtn.style.backgroundColor = originalBg;
+                  return;
+                }
+
+                // Send data to backend
+                const response = await fetch("https://www.aashaayurveda.com/landing-page-12-2026/mail.php", {
+                  method: "POST",
+                  credentials: "same-origin",
+                  body: new URLSearchParams(formData)
+                });
+
+                // Check if response is JSON
+                const contentType = response.headers.get("content-type");
+                if (contentType && contentType.includes("application/json")) {
+                  const result = await response.json();
+
+                  if (result.success) {
+                    showFormMessage(
+                      form,
+                      "✅ Thank you! Your appointment request has been submitted successfully.",
+                      "success"
+                    );
+                    form.reset();
+                  } else {
+                    showFormMessage(
+                      form,
+                      `❌ ${
+                        result.message ||
+                        "Something went wrong. Please try again."
+                      }`,
+                      "error"
+                    );
+                  }
+                } else {
+                  // Handle non-JSON response (PHP error)
+                  const text = await response.text();
+                  console.error("Non-JSON response:", text);
+                  showFormMessage(
+                    form,
+                    "❌ Server error. Please contact support.",
+                    "error"
+                  );
+                }
+              } catch (error) {
+                console.error("Submission error:", error);
+                
+                // Detect CORS errors specifically
+                let errorMessage = "❌ Network error. Please check your internet connection and try again.";
+                
+                if (error.message && error.message.includes("Failed to fetch")) {
+                  if (window.location.protocol === 'file:') {
+                    errorMessage = "❌ This form requires a web server. Please use a local server (e.g., XAMPP, WAMP, or run 'php -S localhost:8000' in this directory).";
+                  } else if (error.message.includes("CORS") || error.message.includes("Cross origin")) {
+                    errorMessage = "❌ CORS error: Please ensure the form is served through a web server (not file://).";
+                  } else {
+                    errorMessage = "❌ Unable to connect to server. Please ensure mail.php is accessible and try again.";
+                  }
+                }
+                
+                showFormMessage(
+                  form,
+                  errorMessage,
+                  "error"
+                );
+              } finally {
+                // Re-enable submit button
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.backgroundColor = originalBg;
+              }
+            }
+          });
+
+          // Real-time validation
+          setupLiveValidation(form);
+        });
+
+        // Helper functions
+        function resetFormMessages(form) {
+          // Clear field errors - handle both class-based and ID-based
+          const fieldErrors = form.querySelectorAll(".error-message");
+          fieldErrors.forEach((error) => {
+            error.textContent = "";
+            error.classList.add("hidden");
+          });
+          
+          // Also clear ID-based error elements (for popup form)
+          const idErrors = form.querySelectorAll("#nameError, #phoneError, #checkboxError");
+          idErrors.forEach((error) => {
+            error.textContent = "";
+            error.classList.add("hidden");
+          });
+
+          // Clear form message - handle both class-based and ID-based
+          let formMessage = form.querySelector(".form-message");
+          if (!formMessage) {
+            // Try ID-based selectors for popup form
+            formMessage = form.querySelector("#successMessage, #errorMessage");
+          }
+          if (formMessage) {
+            formMessage.textContent = "";
+            formMessage.classList.add("hidden");
+            if (formMessage.classList.contains("form-message")) {
+              formMessage.className = "form-message mt-4 p-3 rounded-lg hidden";
+            }
+          }
+        }
+
+        function showFieldError(form, fieldType, message) {
+          // Try class-based selector first (for footer form), then ID-based (for popup form)
+          let errorElement = form.querySelector(`.${fieldType}-error`);
+          if (!errorElement) {
+            // Fallback to ID-based selector for popup form
+            const idMap = {
+              name: "nameError",
+              phone: "phoneError",
+              checkbox: "checkboxError"
+            };
+            errorElement = form.querySelector(`#${idMap[fieldType]}`);
+          }
+          
+          if (errorElement) {
+            errorElement.textContent = message;
+            errorElement.classList.remove("hidden");
+
+            // Highlight the input field
+            const inputField = form.querySelector(
+              `[name="${
+                fieldType === "name"
+                  ? "full_name"
+                  : fieldType === "phone"
+                  ? "phone_number"
+                  : "privacy_agreement"
+              }"]`
+            );
+            if (inputField) {
+              inputField.classList.add("border-red-500");
+              inputField.classList.remove("border-[#1616161F]");
+
+              // Remove red border on focus
+              inputField.addEventListener(
+                "focus",
+                function () {
+                  this.classList.remove("border-red-500");
+                  this.classList.add("border-[#1616161F]");
+                },
+                { once: true }
+              );
+            }
+          }
+        }
+
+        function showFormMessage(form, message, type) {
+          // Try class-based selector first (for footer form), then ID-based (for popup form)
+          let messageElement = form.querySelector(".form-message");
+          if (!messageElement) {
+            // Fallback to ID-based selector for popup form
+            const messageId = type === "success" ? "successMessage" : "errorMessage";
+            messageElement = form.querySelector(`#${messageId}`);
+            
+            // Hide the other message div if it exists (for popup form)
+            const otherMessageId = type === "success" ? "errorMessage" : "successMessage";
+            const otherMessageElement = form.querySelector(`#${otherMessageId}`);
+            if (otherMessageElement) {
+              otherMessageElement.classList.add("hidden");
+            }
+          }
+          
+          if (messageElement) {
+            messageElement.textContent = message;
+            messageElement.classList.remove("hidden");
+
+            // Set styling based on type
+            if (type === "success") {
+              if (messageElement.classList.contains("form-message")) {
+                messageElement.className =
+                  "form-message mt-4 p-3 rounded-lg bg-green-100 text-green-700 border border-green-300";
+              } else {
+                // For popup form with ID-based selectors
+                messageElement.className =
+                  "p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg";
+              }
+              // Auto-hide success after 5 seconds
+              setTimeout(() => {
+                messageElement.classList.add("hidden");
+              }, 5000);
+            } else {
+              if (messageElement.classList.contains("form-message")) {
+                messageElement.className =
+                  "form-message mt-4 p-3 rounded-lg bg-red-100 text-red-700 border border-red-300";
+              } else {
+                // For popup form with ID-based selectors
+                messageElement.className =
+                  "p-4 mb-4 text-sm text-red-700 bg-red-100 rounded-lg";
+              }
+            }
+
+            // Scroll to message
+            messageElement.scrollIntoView({
+              behavior: "smooth",
+              block: "nearest",
+            });
+          }
+        }
+
+        function setupLiveValidation(form) {
+          const nameInput = form.querySelector('[name="full_name"]');
+          const phoneInput = form.querySelector('[name="phone_number"]');
+          const checkbox = form.querySelector('[name="privacy_agreement"]');
+
+          // Name validation on input
+          nameInput?.addEventListener("input", function () {
+            if (this.value.trim().length >= 3) {
+              let errorElement = form.querySelector(".name-error");
+              if (!errorElement) {
+                errorElement = form.querySelector("#nameError");
+              }
+              if (errorElement) {
+                errorElement.classList.add("hidden");
+              }
+              this.classList.remove("border-red-500");
+              this.classList.add("border-[#1616161F]");
+            }
+          });
+
+          // Phone validation on input
+          phoneInput?.addEventListener("input", function () {
+            const phoneRegex = /^[6-9]\d{9}$/;
+            if (phoneRegex.test(this.value.trim())) {
+              let errorElement = form.querySelector(".phone-error");
+              if (!errorElement) {
+                errorElement = form.querySelector("#phoneError");
+              }
+              if (errorElement) {
+                errorElement.classList.add("hidden");
+              }
+              this.classList.remove("border-red-500");
+              this.classList.add("border-[#1616161F]");
+            }
+          });
+
+          // Checkbox validation on change
+          checkbox?.addEventListener("change", function () {
+            if (this.checked) {
+              let errorElement = form.querySelector(".checkbox-error");
+              if (!errorElement) {
+                errorElement = form.querySelector("#checkboxError");
+              }
+              if (errorElement) {
+                errorElement.classList.add("hidden");
+              }
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
